@@ -1,16 +1,43 @@
 {
   "name": "react-native-sha256",
-  "version": "1.4.10",
-  "description": "Native sha256 react-native",
-  "main": "sha256.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "flow": "flow; test $? -eq 0 -o $? -eq 2"
+  "version": "2.0.0",
+  "description": "3",
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.tsx",
+      "types": "./lib/typescript/src/index.d.ts",
+      "default": "./lib/module/index.js"
+    },
+    "./package.json": "./package.json"
   },
-  "homepage": "https://github.com/itinance/react-native-sha256",
-  "repository": {
-    "type": "git",
-    "url": "git@github.com:itinance/react-native-sha256.git"
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "cpp",
+    "*.podspec",
+    "react-native.config.js",
+    "!ios/build",
+    "!android/build",
+    "!android/gradle",
+    "!android/gradlew",
+    "!android/gradlew.bat",
+    "!android/local.properties",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!**/.*"
+  ],
+  "scripts": {
+    "example": "yarn workspace react-native-sha256-example",
+    "typecheck": "tsc",
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
+    "prepare": "bob build",
+    "release": "release-it --only-version"
   },
   "keywords": [
     "react-component",
@@ -22,12 +49,96 @@
     "sha1",
     "SHA"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itinance/react-native-sha256.git"
+  },
   "author": "Hagen Huebel <hhuebel@itinance.com> (hhuebel@itinance.com)",
   "license": "MIT",
-  "dependencies": {},
+  "bugs": {
+    "url": "https://github.com/itinance/react-native-sha256/issues"
+  },
+  "homepage": "https://github.com/itinance/react-native-sha256#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
   "devDependencies": {
-    "flow-bin": "0.28.0",
-    "react": "^15.4.2",
-    "react-native": "^0.40.0"
+    "@commitlint/config-conventional": "20.5.3",
+    "@eslint/compat": "1.4.1",
+    "@eslint/eslintrc": "3.3.6",
+    "@eslint/js": "9.39.5",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native/babel-preset": "0.86.0",
+    "@react-native/eslint-config": "0.86.0",
+    "@types/react": "19.2.17",
+    "del-cli": "7.0.0",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-prettier": "5.5.6",
+    "prettier": "3.9.6",
+    "react": "19.2.8",
+    "react-native": "0.86.0",
+    "react-native-builder-bob": "0.43.0",
+    "release-it": "20.2.1",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "workspaces": [
+    "example"
+  ],
+  "packageManager": "yarn@4.10.3",
+  "release-it": {
+    "git": {
+      "commitMessage": "chore: release ${version}",
+      "tagName": "v${version}"
+    },
+    "npm": {
+      "publish": true
+    },
+    "github": {
+      "release": true
+    }
+  },
+  "prettier": {
+    "quoteProps": "consistent",
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "useTabs": false
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "codegenConfig": {
+    "name": "RNSha256Spec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.sha256"
+    },
+    "schemaOutputDir": "build/generated/source/codegen"
+  },
+  "create-react-native-library": {
+    "languages": "kotlin-objc",
+    "type": "turbo-module",
+    "version": "0.57.2"
   }
 }
